@@ -1,0 +1,23 @@
+class Solution:
+    def calculateScore(self, word: str, chars: str, limits: list[int]) -> int:
+        #count how many times each letter appears in word
+        count={}
+        for char in word:
+            if char in count:
+                count[char]=count[char]+1
+            else:
+                count[char]=1
+        #calculate the score using simple if/else rules
+        score=0
+        for i in range(len(chars)):
+            current_char=char[i]
+            allowed_limit=limits[i]
+            #only check points if the letter actually exists in word
+            if current_char in count:
+                actual_count=count[current_char]
+                #if we have more letters than the limit,we only get the limits points
+                if actual_count>allowed_limit:
+                    score=score+allowed_limit
+                else:
+                    score=score+actual_count
+        return score
